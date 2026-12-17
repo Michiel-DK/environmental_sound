@@ -87,9 +87,12 @@ the [ESC-50 leaderboard](https://github.com/karolpiczak/ESC-50) exceed 98%. This
 baseline, not a state-of-the-art attempt.
 
 But the setup was not clean either. The stage I called "fine-tuning" (`main_selfsup.py`)
-never used the labels, so the encoder went through two rounds of the same shortcut-prone
-pretext task before the probe saw it. I only noticed this when re-reading the code in
-2026. A supervised stage that actually used labels (cross-entropy or supervised
+never used the labels, so the encoder may have gone through two rounds of the same
+shortcut-prone pretext task before the probe saw it. The committed files do not settle
+that: `main_finetune.py` loads the probe's encoder through the stage-2 class
+(`SimCLRFineTuner`), but `conf/config.yaml` names the stage-1 checkpoint for the probe. I
+only noticed the unused labels when re-reading the code in 2026. A supervised stage
+that actually used labels (cross-entropy or supervised
 contrastive) might have moved the fine-tuned numbers; it would not have changed the
 linear-probe result, which is the honest measure of what pretraining learned.
 
@@ -127,7 +130,8 @@ A PyTorch Lightning pipeline with four entry points:
 
 Stack: PyTorch 2.5 · PyTorch Lightning 2.5 · EfficientNet-B0 (`efficientnet-pytorch`) ·
 librosa (log-mel / MFCC) · Hydra 1.3 (config) · Weights & Biases (tracking) · Google
-Cloud Storage (streaming data to Colab).
+Cloud Storage (streaming data to Colab). The version numbers, here and in the badges, are
+as run in January 2025; the committed `requirements.txt` no longer pins them.
 
 ## Repo structure
 
